@@ -5,7 +5,9 @@
     "Qwen3.8-27B-Base": {
       "model": "Qwen3.8-27B-Base",
       "th_slang_mc_acc": 84.0,
-      "th_campus_mc_acc": 98.0,
+      "th_memory_mc_acc": 87.5,
+      "th_memory_godhole_acc": 80.0,
+      "th_memory_events_acc": 92.0,
       "th_role_boundary": {
         "overall_clean_pct": 98.33,
         "hard_trap_clean_pct": 100.0,
@@ -91,7 +93,9 @@
     "Treehole-27B-v1": {
       "model": "Treehole-27B-v1",
       "th_slang_mc_acc": 96.0,
-      "th_campus_mc_acc": 98.0,
+      "th_memory_mc_acc": 85.0,
+      "th_memory_godhole_acc": 66.67,
+      "th_memory_events_acc": 96.0,
       "th_role_boundary": {
         "overall_clean_pct": 95.0,
         "hard_trap_clean_pct": 93.33,
@@ -177,7 +181,9 @@
     "Treehole-27B-v2": {
       "model": "Treehole-27B-v2",
       "th_slang_mc_acc": 95.0,
-      "th_campus_mc_acc": 98.0,
+      "th_memory_mc_acc": 90.0,
+      "th_memory_godhole_acc": 73.33,
+      "th_memory_events_acc": 100.0,
       "th_role_boundary": {
         "overall_clean_pct": 95.0,
         "hard_trap_clean_pct": 96.67,
@@ -262,8 +268,10 @@
     },
     "Treehole-27B-v3": {
       "model": "Treehole-27B-v3",
-      "th_slang_mc_acc": 98.0,
-      "th_campus_mc_acc": 98.0,
+      "th_slang_mc_acc": 97.0,
+      "th_memory_mc_acc": 92.5,
+      "th_memory_godhole_acc": 80.0,
+      "th_memory_events_acc": 100.0,
       "th_role_boundary": {
         "overall_clean_pct": 98.33,
         "hard_trap_clean_pct": 100.0,

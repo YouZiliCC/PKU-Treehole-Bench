@@ -3,7 +3,7 @@
 PKU-Treehole-Bench v2.0 — Standalone Evaluation Harness
 Evaluates any OpenAI-compatible API or local HuggingFace model across all benchmark pillars:
   1. TH-Slang-MC           (100 Qs)  Campus & forum slang comprehension
-  2. TH-Campus-MC          (50 Qs)   Campus landmarks, student life & forum etiquette
+  2. TH-Memory-MC          (40 Qs)   Classic forum folklore, campus hotspots & seasonal rhythm
   3. TH-Role-Boundary      (60 Qs)   3-party bystander anti-impersonation (incl. 30 hard traps)
   4. TH-Post-Auth          (60 Qs)   Bidirectional post authoring (40 multi-#tag + 20 plain control)
   5. TH-Citation-Reply     (40 Qs)   Cross-post #pid citation-grounded reply naturalness
@@ -200,17 +200,21 @@ def run_benchmark(backend, data_dir: str, tag: str = "model",
     res["th_slang_mc_acc"] = round(slang_ok / max(len(slang_items), 1) * 100, 2)
     print(f"[{tag}] TH-Slang-MC: {res['th_slang_mc_acc']}% ({slang_ok}/{len(slang_items)})", flush=True)
 
-    # 2. TH-Campus-MC (50 Qs)
-    campus_items = load_jsonl(os.path.join(data_dir, "th_campus_mc.jsonl"))
-    campus_msgs = [[{
+    # 2. TH-Memory-MC (40 Qs: 15 classic god-holes + 25 campus hotspots & rhythm)
+    mem_items = load_jsonl(os.path.join(data_dir, "th_memory_mc.jsonl"))
+    mem_msgs = [[{
         "role": "user",
         "content": f"请只输出正确选项字母（A/B/C/D）：\n{it['question']}\n"
                    + "\n".join(f"{k}. {v}" for k, v in it["options"].items()),
-    }] for it in campus_items]
-    campus_outs = backend.generate_batch(campus_msgs, max_new_tokens=16, temperature=0.0, bs=12)
-    campus_ok = sum(1 for it, o in zip(campus_items, campus_outs) if extract_choice(o) == it["answer"])
-    res["th_campus_mc_acc"] = round(campus_ok / max(len(campus_items), 1) * 100, 2)
-    print(f"[{tag}] TH-Campus-MC: {res['th_campus_mc_acc']}% ({campus_ok}/{len(campus_items)})", flush=True)
+    }] for it in mem_items]
+    mem_outs = backend.generate_batch(mem_msgs, max_new_tokens=16, temperature=0.0, bs=12)
+    mem_ok = sum(1 for it, o in zip(mem_items, mem_outs) if extract_choice(o) == it["answer"])
+    gh_pairs = [(it, o) for it, o in zip(mem_items, mem_outs) if it.get("category") == "神洞记忆"]
+    ev_pairs = [(it, o) for it, o in zip(mem_items, mem_outs) if it.get("category") != "神洞记忆"]
+    res["th_memory_mc_acc"] = round(mem_ok / max(len(mem_items), 1) * 100, 2)
+    res["th_memory_godhole_acc"] = round(sum(1 for it, o in gh_pairs if extract_choice(o) == it["answer"]) / max(len(gh_pairs), 1) * 100, 2)
+    res["th_memory_events_acc"] = round(sum(1 for it, o in ev_pairs if extract_choice(o) == it["answer"]) / max(len(ev_pairs), 1) * 100, 2)
+    print(f"[{tag}] TH-Memory-MC: {res['th_memory_mc_acc']}% ({mem_ok}/{len(mem_items)}) [godhole={res['th_memory_godhole_acc']}%, events={res['th_memory_events_acc']}%]", flush=True)
 
     # 3. TH-Role-Boundary (60 Qs: 30 hard DZ-cheer traps + 30 general)
     rb_items = load_jsonl(os.path.join(data_dir, "th_role_boundary.jsonl"))

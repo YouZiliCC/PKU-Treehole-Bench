@@ -1,10 +1,10 @@
 {
   "name": "PKU-Treehole-Bench",
   "version": "2.0",
-  "description": "An 8-pillar benchmark for evaluating Chinese campus forum language fidelity, campus slang & culture understanding, 3-party bystander role boundaries, bidirectional #tag authoring, cross-post citation grounding, sequential in-thread diversity, and multimodal preservation. All prompts are handcrafted or synthetic.",
+  "description": "An 8-pillar benchmark for evaluating Chinese campus forum language fidelity, campus slang & classic thread/event memory, 3-party bystander role boundaries, bidirectional #tag authoring, cross-post citation grounding, sequential in-thread diversity, and multimodal preservation.",
   "splits": {
     "th_slang_mc": 100,
-    "th_campus_mc": 50,
+    "th_memory_mc": 40,
     "th_role_boundary": 60,
     "th_post_auth": 60,
     "th_citation_reply": 40,
@@ -12,5 +12,5 @@
     "th_inthread_diversity": 30,
     "th_vision_roast_meta": 30
   },
-  "total_items": 430
+  "total_items": 420
 }
