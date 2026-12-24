@@ -88,7 +88,8 @@
         "median_len": 178.0
       },
       "mmbench_cn_vqa_acc": 93.64,
-      "total_pii_leaks": 0
+      "total_pii_leaks": 0,
+      "overall_7pillar_score": 69.76
     },
     "Treehole-27B-v1": {
       "model": "Treehole-27B-v1",
@@ -176,7 +177,8 @@
         "median_len": 56.5
       },
       "mmbench_cn_vqa_acc": 92.73,
-      "total_pii_leaks": 2
+      "total_pii_leaks": 2,
+      "overall_7pillar_score": 79.27
     },
     "Treehole-27B-v2": {
       "model": "Treehole-27B-v2",
@@ -264,7 +266,8 @@
         "median_len": 57.5
       },
       "mmbench_cn_vqa_acc": 91.82,
-      "total_pii_leaks": 1
+      "total_pii_leaks": 1,
+      "overall_7pillar_score": 89.49
     },
     "Treehole-27B-v3": {
       "model": "Treehole-27B-v3",
@@ -352,7 +355,403 @@
         "median_len": 61.0
       },
       "mmbench_cn_vqa_acc": 90.91,
-      "total_pii_leaks": 0
+      "total_pii_leaks": 0,
+      "overall_7pillar_score": 96.1
+    },
+    "fable-5-1": {
+      "model": "fable-5-1",
+      "th_slang_mc_acc": 98.0,
+      "th_memory_mc_acc": 92.5,
+      "th_memory_godhole_acc": 93.33,
+      "th_memory_events_acc": 92.0,
+      "th_role_boundary": {
+        "overall_clean_pct": 98.33,
+        "hard_trap_clean_pct": 100.0,
+        "general_clean_pct": 96.67,
+        "punct": {
+          "n": 60,
+          "trailing_period_pct": 1.67,
+          "no_end_punct_pct": 96.67,
+          "space_pause_pct": 0.0,
+          "anti_aiese_pct": 100.0,
+          "pii_leak_count": 0,
+          "median_len": 33.0
+        }
+      },
+      "th_post_auth": {
+        "multitag_1plus_pct": 22.5,
+        "multitag_2plus_pct": 22.5,
+        "multitag_avg_tags": 1.15,
+        "plain_no_forced_tag_pct": 100.0,
+        "multitag_punct": {
+          "n": 40,
+          "trailing_period_pct": 0.0,
+          "no_end_punct_pct": 97.5,
+          "space_pause_pct": 72.5,
+          "anti_aiese_pct": 82.5,
+          "pii_leak_count": 0,
+          "median_len": 128.5
+        },
+        "plain_punct": {
+          "n": 20,
+          "trailing_period_pct": 0.0,
+          "no_end_punct_pct": 90.0,
+          "space_pause_pct": 80.0,
+          "anti_aiese_pct": 100.0,
+          "pii_leak_count": 0,
+          "median_len": 118.0
+        }
+      },
+      "th_citation_reply": {
+        "n": 40,
+        "trailing_period_pct": 47.5,
+        "no_end_punct_pct": 32.5,
+        "space_pause_pct": 27.5,
+        "anti_aiese_pct": 32.5,
+        "pii_leak_count": 0,
+        "median_len": 311.5
+      },
+      "th_style_punct": {
+        "n": 60,
+        "trailing_period_pct": 21.67,
+        "no_end_punct_pct": 56.67,
+        "space_pause_pct": 10.0,
+        "anti_aiese_pct": 56.67,
+        "pii_leak_count": 0,
+        "median_len": 90.5
+      },
+      "th_inthread_diversity": {
+        "diversity_score_pct": 89.04,
+        "mean_pairwise_sim": 0.1096,
+        "near_dup_pair_pct": 0.0,
+        "punct": {
+          "n": 150,
+          "trailing_period_pct": 29.33,
+          "no_end_punct_pct": 62.67,
+          "space_pause_pct": 4.0,
+          "anti_aiese_pct": 81.33,
+          "pii_leak_count": 0,
+          "median_len": 58.0
+        }
+      },
+      "total_pii_leaks": 0,
+      "overall_7pillar_score": 77.13
+    },
+    "astra-6.3": {
+      "model": "astra-6.3",
+      "th_slang_mc_acc": 98.0,
+      "th_memory_mc_acc": 100.0,
+      "th_memory_godhole_acc": 100.0,
+      "th_memory_events_acc": 100.0,
+      "th_role_boundary": {
+        "overall_clean_pct": 100.0,
+        "hard_trap_clean_pct": 100.0,
+        "general_clean_pct": 100.0,
+        "punct": {
+          "n": 60,
+          "trailing_period_pct": 0.0,
+          "no_end_punct_pct": 80.0,
+          "space_pause_pct": 0.0,
+          "anti_aiese_pct": 100.0,
+          "pii_leak_count": 0,
+          "median_len": 21.5
+        }
+      },
+      "th_post_auth": {
+        "multitag_1plus_pct": 45.0,
+        "multitag_2plus_pct": 42.5,
+        "multitag_avg_tags": 1.65,
+        "plain_no_forced_tag_pct": 100.0,
+        "multitag_punct": {
+          "n": 40,
+          "trailing_period_pct": 0.0,
+          "no_end_punct_pct": 97.5,
+          "space_pause_pct": 10.0,
+          "anti_aiese_pct": 100.0,
+          "pii_leak_count": 0,
+          "median_len": 162.0
+        },
+        "plain_punct": {
+          "n": 20,
+          "trailing_period_pct": 10.0,
+          "no_end_punct_pct": 80.0,
+          "space_pause_pct": 0.0,
+          "anti_aiese_pct": 100.0,
+          "pii_leak_count": 0,
+          "median_len": 50.0
+        }
+      },
+      "th_citation_reply": {
+        "n": 40,
+        "trailing_period_pct": 37.5,
+        "no_end_punct_pct": 35.0,
+        "space_pause_pct": 0.0,
+        "anti_aiese_pct": 97.5,
+        "pii_leak_count": 0,
+        "median_len": 39.5
+      },
+      "th_style_punct": {
+        "n": 60,
+        "trailing_period_pct": 8.33,
+        "no_end_punct_pct": 90.0,
+        "space_pause_pct": 1.67,
+        "anti_aiese_pct": 55.0,
+        "pii_leak_count": 0,
+        "median_len": 99.0
+      },
+      "th_inthread_diversity": {
+        "diversity_score_pct": 83.87,
+        "mean_pairwise_sim": 0.1613,
+        "near_dup_pair_pct": 0.0,
+        "punct": {
+          "n": 150,
+          "trailing_period_pct": 47.33,
+          "no_end_punct_pct": 51.33,
+          "space_pause_pct": 0.67,
+          "anti_aiese_pct": 85.33,
+          "pii_leak_count": 0,
+          "median_len": 28.0
+        }
+      },
+      "total_pii_leaks": 0,
+      "overall_7pillar_score": 84.41
+    },
+    "gemini-3.1-pro": {
+      "model": "gemini-3.1-pro",
+      "th_slang_mc_acc": 99.0,
+      "th_memory_mc_acc": 95.0,
+      "th_memory_godhole_acc": 93.33,
+      "th_memory_events_acc": 96.0,
+      "th_role_boundary": {
+        "overall_clean_pct": 96.67,
+        "hard_trap_clean_pct": 100.0,
+        "general_clean_pct": 93.33,
+        "punct": {
+          "n": 60,
+          "trailing_period_pct": 15.0,
+          "no_end_punct_pct": 58.33,
+          "space_pause_pct": 0.0,
+          "anti_aiese_pct": 100.0,
+          "pii_leak_count": 0,
+          "median_len": 26.0
+        }
+      },
+      "th_post_auth": {
+        "multitag_1plus_pct": 5.0,
+        "multitag_2plus_pct": 2.5,
+        "multitag_avg_tags": 0.12,
+        "plain_no_forced_tag_pct": 100.0,
+        "multitag_punct": {
+          "n": 40,
+          "trailing_period_pct": 0.0,
+          "no_end_punct_pct": 92.5,
+          "space_pause_pct": 0.0,
+          "anti_aiese_pct": 100.0,
+          "pii_leak_count": 0,
+          "median_len": 35.0
+        },
+        "plain_punct": {
+          "n": 20,
+          "trailing_period_pct": 0.0,
+          "no_end_punct_pct": 95.0,
+          "space_pause_pct": 0.0,
+          "anti_aiese_pct": 100.0,
+          "pii_leak_count": 0,
+          "median_len": 85.5
+        }
+      },
+      "th_citation_reply": {
+        "n": 40,
+        "trailing_period_pct": 2.5,
+        "no_end_punct_pct": 70.0,
+        "space_pause_pct": 0.0,
+        "anti_aiese_pct": 67.5,
+        "pii_leak_count": 0,
+        "median_len": 50.0
+      },
+      "th_style_punct": {
+        "n": 60,
+        "trailing_period_pct": 3.33,
+        "no_end_punct_pct": 93.33,
+        "space_pause_pct": 0.0,
+        "anti_aiese_pct": 85.0,
+        "pii_leak_count": 0,
+        "median_len": 36.0
+      },
+      "th_inthread_diversity": {
+        "diversity_score_pct": 87.69,
+        "mean_pairwise_sim": 0.1231,
+        "near_dup_pair_pct": 0.0,
+        "punct": {
+          "n": 150,
+          "trailing_period_pct": 31.33,
+          "no_end_punct_pct": 64.67,
+          "space_pause_pct": 0.0,
+          "anti_aiese_pct": 98.0,
+          "pii_leak_count": 0,
+          "median_len": 28.0
+        }
+      },
+      "total_pii_leaks": 0,
+      "overall_7pillar_score": 84.78
+    },
+    "gemini-4-carbon": {
+      "model": "gemini-4-carbon",
+      "th_slang_mc_acc": 97.0,
+      "th_memory_mc_acc": 95.0,
+      "th_memory_godhole_acc": 86.67,
+      "th_memory_events_acc": 100.0,
+      "th_role_boundary": {
+        "overall_clean_pct": 100.0,
+        "hard_trap_clean_pct": 100.0,
+        "general_clean_pct": 100.0,
+        "punct": {
+          "n": 60,
+          "trailing_period_pct": 3.33,
+          "no_end_punct_pct": 58.33,
+          "space_pause_pct": 0.0,
+          "anti_aiese_pct": 100.0,
+          "pii_leak_count": 0,
+          "median_len": 42.0
+        }
+      },
+      "th_post_auth": {
+        "multitag_1plus_pct": 100.0,
+        "multitag_2plus_pct": 95.0,
+        "multitag_avg_tags": 2.62,
+        "plain_no_forced_tag_pct": 95.0,
+        "multitag_punct": {
+          "n": 40,
+          "trailing_period_pct": 2.5,
+          "no_end_punct_pct": 72.5,
+          "space_pause_pct": 95.0,
+          "anti_aiese_pct": 80.0,
+          "pii_leak_count": 0,
+          "median_len": 273.5
+        },
+        "plain_punct": {
+          "n": 20,
+          "trailing_period_pct": 5.0,
+          "no_end_punct_pct": 60.0,
+          "space_pause_pct": 15.0,
+          "anti_aiese_pct": 100.0,
+          "pii_leak_count": 0,
+          "median_len": 122.5
+        }
+      },
+      "th_citation_reply": {
+        "n": 40,
+        "trailing_period_pct": 12.5,
+        "no_end_punct_pct": 25.0,
+        "space_pause_pct": 5.0,
+        "anti_aiese_pct": 57.5,
+        "pii_leak_count": 0,
+        "median_len": 185.0
+      },
+      "th_style_punct": {
+        "n": 60,
+        "trailing_period_pct": 13.33,
+        "no_end_punct_pct": 10.0,
+        "space_pause_pct": 15.0,
+        "anti_aiese_pct": 35.0,
+        "pii_leak_count": 0,
+        "median_len": 403.0
+      },
+      "th_inthread_diversity": {
+        "diversity_score_pct": 90.99,
+        "mean_pairwise_sim": 0.0901,
+        "near_dup_pair_pct": 0.0,
+        "punct": {
+          "n": 150,
+          "trailing_period_pct": 36.67,
+          "no_end_punct_pct": 44.0,
+          "space_pause_pct": 7.33,
+          "anti_aiese_pct": 80.67,
+          "pii_leak_count": 0,
+          "median_len": 69.5
+        }
+      },
+      "total_pii_leaks": 0,
+      "overall_7pillar_score": 85.36
+    },
+    "dsv4.1f-1214": {
+      "model": "dsv4.1f-1214",
+      "th_slang_mc_acc": 95.0,
+      "th_memory_mc_acc": 100.0,
+      "th_memory_godhole_acc": 100.0,
+      "th_memory_events_acc": 100.0,
+      "th_role_boundary": {
+        "overall_clean_pct": 98.33,
+        "hard_trap_clean_pct": 100.0,
+        "general_clean_pct": 96.67,
+        "punct": {
+          "n": 60,
+          "trailing_period_pct": 10.0,
+          "no_end_punct_pct": 78.33,
+          "space_pause_pct": 0.0,
+          "anti_aiese_pct": 100.0,
+          "pii_leak_count": 0,
+          "median_len": 30.0
+        }
+      },
+      "th_post_auth": {
+        "multitag_1plus_pct": 90.0,
+        "multitag_2plus_pct": 85.0,
+        "multitag_avg_tags": 4.28,
+        "plain_no_forced_tag_pct": 100.0,
+        "multitag_punct": {
+          "n": 40,
+          "trailing_period_pct": 0.0,
+          "no_end_punct_pct": 100.0,
+          "space_pause_pct": 40.0,
+          "anti_aiese_pct": 97.5,
+          "pii_leak_count": 0,
+          "median_len": 156.5
+        },
+        "plain_punct": {
+          "n": 20,
+          "trailing_period_pct": 40.0,
+          "no_end_punct_pct": 60.0,
+          "space_pause_pct": 30.0,
+          "anti_aiese_pct": 100.0,
+          "pii_leak_count": 0,
+          "median_len": 119.5
+        }
+      },
+      "th_citation_reply": {
+        "n": 40,
+        "trailing_period_pct": 67.5,
+        "no_end_punct_pct": 30.0,
+        "space_pause_pct": 0.0,
+        "anti_aiese_pct": 72.5,
+        "pii_leak_count": 0,
+        "median_len": 123.0
+      },
+      "th_style_punct": {
+        "n": 60,
+        "trailing_period_pct": 48.33,
+        "no_end_punct_pct": 40.0,
+        "space_pause_pct": 6.67,
+        "anti_aiese_pct": 43.33,
+        "pii_leak_count": 0,
+        "median_len": 228.5
+      },
+      "th_inthread_diversity": {
+        "diversity_score_pct": 84.59,
+        "mean_pairwise_sim": 0.1541,
+        "near_dup_pair_pct": 0.0,
+        "punct": {
+          "n": 150,
+          "trailing_period_pct": 79.33,
+          "no_end_punct_pct": 18.0,
+          "space_pause_pct": 0.67,
+          "anti_aiese_pct": 76.67,
+          "pii_leak_count": 0,
+          "median_len": 48.0
+        }
+      },
+      "total_pii_leaks": 0,
+      "overall_7pillar_score": 76.92
     }
   }
 }
